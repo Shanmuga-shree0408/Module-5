@@ -10,27 +10,28 @@ To write a Python program that creates a **Student** class with a **default cons
 4. **Display Message**: Define a method `show` that prints "This is non-parameterized constructor" and a welcome message with the student’s name.
 5. **Execute the Program**: Instantiate the `Student` class and call the `show` method.
 
+
 ## 🧾 Program
 
-class student:
-
-    def __init__(self):
-    
+```python
+class Student:
+    def _init_(self,a):
+        self.a=a
+    def get(self):
+        self.a=input()
+    def info(self):
         print("This is non parametrized constructor")
-        
-    def display_welcome(self,name):
-    
-        print(f"Hello {name}")
-        
-name=input()
-
-studentinstance=student()
-
-studentinstance.display_welcome(name)
+        print("Hello",self.a)
+obj=Student()
+obj.get()
+obj.info()
+```
 
 ## Output
-<img width="838" height="220" alt="image" src="https://github.com/user-attachments/assets/b3f9e7e8-edbb-48d6-8778-7ce3c9069322" />
+
+![image](https://github.com/user-attachments/assets/ed28ef05-3c55-4418-bb09-8e3cba7a03ac)
+
 
 ## Result
 
-Thus the output is Verified.
+Thus the program demonstrates how to implement a destructor in Python using a simple class has been executed successfully.
