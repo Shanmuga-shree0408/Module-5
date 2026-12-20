@@ -32,44 +32,74 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 
 ## Program
 
-#Single inheritance in python
-#Base class
+```python
 
-class Details(object): 
-#Constructor 
-    def __init__(self, name, id): 
-        self.name = name 
-        self.id = id
-#To fetch employee details 
-    def Employee_Details(self): 
-    
-        return self.id , self.name
-#derived class or the sub class
-class Patient_details(Employee_details):
+class Details:
+    def __init__(self):
+        self.__id="<No Id>"
+        self.__name="<No Name>"
+        self.__gender="<No Gender>"
+    def setData(self,id,name,gender):
+        self.__id=id
+        self.__name=name
+        self.__gender=gender
+    def showData(self):
+        print("Id: ",self.__id)
+        print("Name: ", self.__name)
+        print("Gender: ", self.__gender)
 
-    # To check if this  is a valid employee 
-    
-    def Employee_check(self): 
-    
-        if self.id > 500000:
-        
-           return " Valid Employee "
-           
-        else:
-        
-           return " Invalid Employee "
-           
-#Driver code 
+class Employee(Details): #Inheritance
+    def __init__(self):
+        self.__company="<No Company>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,comp,dept):
+        self.setData(id,name,gender)
+        self.__company=comp
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__company)
+        print("Department: ", self.__dept)
+
+class Patient(Details): #Inheritance
+    def __init__(self):
+        self.__hospital="<No Hospital>"
+        self.__dept="<No Dept>"
+    def setEmployee(self,id,name,gender,hos,dept):
+        self.setData(id,name,gender)
+        self.__hospital=hos
+        self.__dept=dept
+    def showEmployee(self):
+        self.showData()
+        print("Hospital: ", self.__hospital)
+        print("Department: ", self.__dept)
+
 id=int(input())
-
 name=input()
+gender=input()
+comp=input()
+dept=input()
+id1=int(input())
+nam=input()
+gen=input()
+hosp=input()
+dep=input()
 
-Employee1 = Patient_details( name , id)  # parent class object
-
-print( Employee1.Employee_Details() , Employee1.Employee_check() ) 
+print("Doctor Object")
+e=Employee()
+e.setEmployee(id,name,gender,comp,dept)
+e.showEmployee()
+print("\nPatient Object")
+d = Patient()
+d.setEmployee(id1, nam, gen, hosp, dep)
+d.showEmployee()
+```
 
 ## Sample Output
-<img width="811" height="229" alt="image" src="https://github.com/user-attachments/assets/1bde5209-e652-41d9-988f-bcd833248085" />
 
-# RESULT:
-Thus the output is verified.
+![image](https://github.com/user-attachments/assets/45c89888-05d0-4b1f-ad2d-0e74a51cfb21)
+
+## Result
+
+Thus the program that uses **Hierarchical Inheritance** to input and display **Employee** and **Patient** details hase been executed successfully.
+
